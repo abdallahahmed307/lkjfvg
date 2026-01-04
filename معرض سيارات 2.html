@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <title>موقع معرض عربيات — النسخة الكبيرة</title>
+  <style>
+    :root{
+      --dark:#0b1b2b;
+      --accent:#b4750e;
+      --card:#118158;
+      --muted:#002fff;
+    }
+    body{
+      margin:0;
+      font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Almarai", sans-serif;
+      background:#ffffff;
+      color:#ffffff;
+      line-height:1.5;
+    }
+
+    /* هيدر */
+    header{
+      background:var(--dark);
+      color:#ffffff;
+      padding:18px 24px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      flex-wrap:wrap;
+      
+    }
+       header h1 {font-size: 2rem; margin-bottom: .5rem;}
+    header p {font-size: 1.1rem;}
+    .logo {
+      font-size:20px;
+      font-weight:700;
+      letter-spacing:0.6px;
+    }
+    nav a{
+      color:#d0e720;
+      text-decoration:none;
+      margin-left:14px;
+      font-weight:600;
+    }
+    .header-right{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .contact-btn{
+      background:var(--accent);
+      color:#111;
+      padding:8px 12px;
+      border-radius:6px;
+      text-decoration:none;
+      font-weight:700;
+    }
+
+    /* سلايدر / صورة ثابتة */
+    .hero{
+      height:340px;
+      background: linear-gradient(0deg, rgba(0, 0, 0, 0.495), rgba(0, 0, 0, 0.594)),
+                  url('بجو.png') center/cover;
+                  
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#d0e720;
+      text-align:center;
+      padding:20px;
+    }
+    .hero h1{
+      background: linear-gradient(180deg, rgba(255, 0, 0, 0.7), rgba(0, 0, 0, 0.35));
+      /* font-size:32px; */
+      margin:0 0 8px;
+    }
+    .hero p{ margin:0; opacity:0.95; }
+
+    /* الحاويات */
+    .container{
+      max-width:1150px;
+      margin:28px auto;
+      padding:0 18px;
+    }
+    .section-title{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:14px;
+    }
+    .section-title h2{
+      margin:0;
+      font-size:22px;
+    }
+    .section-sub{ color:var(--muted); font-size:14px; }
+
+    /* شبكة الكروت */
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px,1fr));
+      gap:16px;
+    }
+    .card{
+      background:var(--card);
+      border-radius:10px;
+      box-shadow:0 6px 18px rgb(18, 0, 0);
+      padding:12px;
+      text-align:center;
+    }
+    .card img{ width:100%; height:150px; object-fit:cover; border-radius:8px; }
+    .card h3{ margin:10px 0 6px; font-size:16px; }
+    .card p{ margin:0; color:var(--muted); font-size:13px; }
+    .btn{ display:inline-block;margin-top:10px;padding:8px 12px;border-radius:8px;text-decoration:none;background:var(--dark);color:#fff;font-weight:700 }
+
+    /* نبذة عن المعرض (مطابقة للكلام في الورقة) */
+    .about{
+      display:flex;
+      gap:18px;
+      align-items:flex-start;
+      flex-wrap:wrap;
+    }
+    .about .text{
+      flex:1 1 420px;
+      background:var(--card);
+      padding:16px;
+      border-radius:10px;
+      box-shadow:0 6px 14px rgb(10, 20, 30);
+  
+    
+    }
+    .gallery img{ width:100%; height:140px; object-fit:cover; border-radius:8px; }
+
+    /* تواصل */
+    .contact-grid{ display:grid; grid-template-columns:1fr 320px; gap:16px; align-items:start; }
+    .contact-card{
+      background:var(--card);
+      padding:14px;border-radius:10px; box-shadow:0 6px 14px rgb(0, 0, 0);
+    }
+    .footer{
+      background:var(--dark);
+      color:#ffffff;
+      padding:20px 18px;
+      margin-top:34px;
+      text-align:center;
+    }
+
+    /* ===== About Section ===== */
+#about {
+  padding: 60px 20px;
+  background-color: #f9f9f9;
+}
+
+/* العنوان */
+.section-title {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-title h2 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.section-sub {
+  color: #777;
+  font-size: 16px;
+}
+
+/* المحتوى */
+.about {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+/* النص */
+.about .text {
+  flex: 1;
+}
+
+.about .text h3 {
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.about .text p {
+  line-height: 1.8;
+  color: #fff9f9;
+  margin-bottom: 12px;
+}
+
+/* الصورة */
+.about .thumb {
+  flex: 1;
+}
+
+.about .thumb img {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 25px;
+  background: #c00;
+  color: #fff;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: rgb(134, 171, 11);
+}
+
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .about {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about .text h3 {
+    font-size: 22px;
+  }
+
+  .section-title h2 {
+    font-size: 26px;
+  }
+}
+
+/* ===== Contact Section ===== */
+.contact {
+  padding: 70px 20px;
+  background: #f4f6f8;
+  text-align: center;
+}
+
+.contact h2 {
+  font-size: 32px;
+  margin-bottom: 25px;
+}
+
+/* الكارت */
+.contact .card {
+  max-width: 700px;
+  margin: auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.contact .card p {
+  color: #555;
+  margin-bottom: 25px;
+}
+
+/* الأيقونات */
+.social {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.social a {
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 42px;
+  color: #fff;
+  transition: 0.3s;
+  text-decoration: none;
+}
+
+/* ألوان السوشيال */
+.social .whatsapp { background: #25d366; }
+.social .facebook { background: #1877f2; }
+.social .youtube { background: #d11010; }
+.social .instagram { background: #ff800a; }
+.social .tiktok { background: #040009; }
+.social .web { background: #333;}
+.social .web { background: #001eff;}
+/* Hover */
+.social a:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .contact h2 {
+    font-size: 26px;
+  }
+
+  .social a {
+    width: 70px;
+    height: 70px;
+    font-size: 32px;
+  }
+}
+
+
+.slider {
+  position: relative;
+  width: 80%;
+  max-width: 800px;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.slides {
+  display: flex;
+  transition: transform 0.6s ease;
+}
+
+.slides img {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+/* أزرار */
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 20px;
+  border-radius: 50%;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+.prev:hover, .next:hover {
+  background: rgba(0,0,0,0.9);
+}
+
+
+
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo"> 🚗  موقع العربيات الفيوم </div>
+    <div class="header-right">
+        <!-- كلمات من ورقتك -->
+         
+      <nav>
+        <a href="#home">الرئيسية</a>
+        <a href="#services">الخدمات</a>
+        <a href="#offers">العروض</a>
+        <a href="#workshop">ورشة الصيانة</a>
+        <a href="#contact">تواصل معنا</a>
+      </nav>
+      <a class="contact-btn" href="#contact">زر تواصل / رقم موبايل</a>
+    </div>
+  </header>
+
+  <!-- HERO / صورة متحريكه -->
+  <section id="home" class="hero" aria-label="سلايدر / صورة متحريكه">
+    <div>
+      <h1>معرض سيارات الفيوم</h1>
+      <p>مجموعة معارض الفيوم لتجارة وصيانة السيارات والموتسيكلات</p>
+      
+          <h3>نبذة عن المعرض</h3>
+          <p>
+            هنا نكتب "نبذة عن المعرض" تمامًا كما في الورقة — نص يوضح معلومات عن المعرض، مواعيد العمل،
+            وصف بسيط للخدمات، وأزرار (زيارة المعرض / معرفة المزيد).
+          </p>
+          <p><strong>ملاحظات من الورقة:</strong> معرض سيارات، بيع عربيات + موتسيكلات، خدمات الصيانة، ورشة.</p>
+    </div>
+
+   
+    <!-- <div class="slider">
+        <div class="slides">
+            <img src="بجو.png">
+        </div>
+    </div>
+
+    <div class="slider">
+        <div class="slides">
+            <img src="بجو.png">
+        </div>
+    </div>
+    <div class="slider">
+        <div class="slides">
+            <img src="بجو.png">
+        </div>
+    </div>
+    <div class="slider">
+        <div class="slides">
+            <img src="بجو.png">
+        </div>
+    </div> -->
+ 
+  </section>
+
+  <div class="container">
+
+    <!-- نبذة عن المعرض -->
+    <!-- <section id="about" style="margin-top:28px">
+      <div class="section-title">
+        <h2>نبذة عن المعرض</h2>
+        <div class="section-sub">نبذة عن المعرض — وصف قصير من الورقة</div>
+      </div>
+
+      <div class="about">
+        <div class="text">
+          <h3>نبذة عن المعرض</h3>
+          <p>
+            هنا نكتب "نبذة عن المعرض" تمامًا كما في الورقة — نص يوضح معلومات عن المعرض، مواعيد العمل،
+            وصف بسيط للخدمات، وأزرار (زيارة المعرض / معرفة المزيد).
+          </p>
+          <p><strong>ملاحظات من الورقة:</strong> معرض سيارات، بيع عربيات + موتسيكلات، خدمات الصيانة، ورشة.</p>
+        </div>
+        <div class="thumb">
+          <img src="images (16).jpeg" alt="صورة المعرض">
+        </div>
+      </div>
+    </section> -->
+
+    <section id="about">
+  <div class="section-title">
+    <h2>نبذة عن المعرض</h2>
+    <div class="section-sub">نبذة عن المعرض — وصف قصير من الورقة</div>
+  </div>
+
+  <div class="about">
+    <div class="text">
+      <h3>نبذة عن المعرض</h3>
+      <p>
+        هنا نكتب نبذة عن المعرض كما في الورقة، معلومات عن المعرض، مواعيد العمل،
+        وصف للخدمات المقدمة.
+      </p>
+      <p><strong>الخدمات:</strong> بيع سيارات – موتسيكلات – صيانة – ورشة</p>
+    </div>
+
+    <div class="thumb">
+      <img src="images (16).jpeg" alt="صورة المعرض">
+    </div>
+  </div>
+
+  <a href="#" class="btn">زيارة المعرض</a>
+
+</section>
+
+
+    
+    <!-- أقسام الموقع -->
+    <section class="cards">
+
+        <div class="card">
+            <img src="ق.jpeg">
+            <h3>أقوى عربيات رياضية</h3>
+            <p>عرض أحدث موديلات العربيات .</p>
+        </div>
+
+        <div class="card">
+            <img src="ق.jpeg">
+            <h3>أقوى عربيات رياضية</h3>
+            <p>عرض أحدث موديلات العربيات .</p>
+        </div>
+
+        <div class="card">
+            <img src="ق.jpeg">
+            <h3>أقوى عربيات رياضية</h3>
+            <p>عرض أحدث موديلات العربيات .</p>
+        </div>
+
+        <div class="card">
+            <img src="ق.jpeg">
+            <h3>أقوى عربيات رياضية</h3>
+            <p>عرض أحدث موديلات العربيات .</p>
+        </div>
+
+        <div class="card">
+            <img src="ق.jpeg">
+            <h3>أقوى عربيات رياضية</h3>
+            <p>عرض أحدث موديلات العربيات .</p>
+        </div>
+
+        <div class="card">
+            <img src="ق.jpeg">
+            <h3>أقوى عربيات رياضية</h3>
+            <p>عرض أحدث موديلات العربيات .</p>
+        </div>
+
+    </section>
+
+<section id="videos" style="margin-top:40px">
+  <div class="section-title">
+    <h2>فيديوهات من داخل المعرض</h2>
+    <div class="section-sub">جولة حقيقية داخل معرض سيارات الفيوم</div>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <!-- <video controls width="100%" poster="images (16).jpeg">
+        <source src="https://www.youtube.com/embed/tsRgKTQWi54?si=nUTXYKVRDscR9dLl"type="video/mp4">
+      </video> -->
+      <iframe width="300" height="215" src="https://www.youtube.com/embed/tsRgKTQWi54?si=nUTXYKVRDscR9dLl" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <h3>جولة داخل المعرض</h3>
+      <p>تعرف على السيارات المعروضة</p>
+    </div>
+
+    <div class="card">
+      <!-- <video controls width="100%" poster="بجو.png">
+        <source src="video2.mp4" type="video/mp4">
+      </video> -->
+<iframe width="300" height="215" src="https://www.youtube.com/embed/WkjqQhwtU6E?si=req6XblJhRnESYyz" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <h3>قسم الصيانة</h3>
+      <p>ورشة متكاملة بأحدث الأجهزة</p>
+    </div>
+
+    <div class="card">
+      <!-- <video controls width="100%" poster="ق.jpeg">
+        <source src="video3.mp4" type="video/mp4">
+      </video> -->
+      <iframe width="300" height="215" src="https://www.youtube.com/embed/fp8nND752BU?si=lVcKnKGA6w7HqJRp" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <h3>آراء العملاء</h3>
+      <p>ثقة العملاء هي الأساس</p>
+    </div>
+  </div>
+</section>
+
+    <!-- <section class="cards">
+      <div class="cards" aria-hidden="false">
+        <div class="card">
+          <img src="https://i.imgur.com/v9xU8Gg.jpeg" alt="صورة ثابتة">
+          <h3>عنوان رئيسي</h3>
+          <p>نص توضيحي قصير — (نص من الورقة)</p>
+          <a class="btn" href="#">تفاصيل</a>
+        </div>
+
+        <div class="card">
+          <img src="https://i.imgur.com/Hh7wz0f.jpeg" alt="صورة">
+          <h3>خدمات / أقسام</h3>
+          <p>قسم يعرض خدمات الموقع — قسم السيارات / قسم الماركات</p>
+          <a class="btn" href="#services">عرض الخدمات</a>
+        </div>
+
+        <div class="card">
+          <img src="https://i.imgur.com/lTMQo7W.jpeg" alt="تواصل">
+          <h3>زر تواصل / رقم موبايل</h3>
+          <p>زر للتواصل السريع — رقم الهاتف / واتساب</p>
+          <a class="btn" href="#contact">تواصل الآن</a>
+        </div>
+      </div>
+    </section> -->
+
+    
+
+
+    <section id="gallery" style="margin-top:28px">
+  <div class="section-title">
+    <h2>عرض صور المعرض</h2>
+    <div class="section-sub">مجموعة صور / صورة كبيرة</div>
+  </div>
+
+  <div class="slider">
+    <div class="slides">
+      <img src="ERjG7D2WoAEmsnd.jpg" alt="معرض 1">
+      <img src="1760461212_803_235464_50.webp" alt="معرض 3">
+      <img src="ق.jpeg" alt="معرض 4">
+    </div>
+
+    <button class="next">&#10095;</button>
+    <button class="prev">&#10094;</button>
+    
+  </div>
+</section>
+
+
+    <!-- قسم يعرض خدمات الموقع -->
+    <section id="services" style="margin-top:28px">
+      <div class="section-title">
+        <h2>قسم يعرض خدمات الموقع</h2>
+        <div class="section-sub">قسم الخدمات — قسم السرفيس / قسم الماركات</div>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <img src="pngtree-car-seller-deals-buying-and-sale-flat-illustration-png-image_2257842.jpg" alt="خدمة">
+          <h3>قسم السيارات</h3>
+          <p>قسم بيع سيارات / تأجير / معارض</p>
+        </div>
+
+        <div class="card">
+          <img src="sayarat-logo.jpg" alt="خدمة">
+          <h3>قسم الماركات</h3>
+          <p>عرض الماركات و الكاتالوجات</p>
+        </div>
+
+        <div class="card">
+          <img src="images.jpg" alt="خدمة">
+          <h3>قسم الملحقات</h3>
+          <p>قطع غيار وملحقات</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- العروض -->
+    <section id="offers" style="margin-top:28px">
+      <div class="section-title">
+        <h2>العروض</h2>
+        <div class="section-sub">عروض السيارات — (عرض خاص/تخفيضات)</div>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <img src="1760461212_803_235464_50.webp" alt="عرض">
+          <h3>عرض خاص - تخفيض</h3>
+          <p>تفاصيل العرض — مثال 20% خصم</p>
+        </div>
+
+        <div class="card">
+          <img src="Alj sizq_Web 640x340 AR_0.jpg" alt="عرض">
+          <h3>عروض تمويل</h3>
+          <p>خطط دفع و تقسيط</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ورشة الصيانة -->
+    <section id="workshop" style="margin-top:28px">
+      <div class="section-title">
+        <h2>ورشة التصليح / ورشة الصيانة</h2>
+        <div class="section-sub">ورشة—فحص كمبيوتر، تغيير زيت، صيانة المحرك</div>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <img src="css/word-image-4656-2.webp" alt="صيانة">
+          <h3>صيانة المحرك</h3>
+          <p>تفاصيل الخدمة</p>
+        </div>
+        <div class="card">
+          <img src="مغسلة-السيارات-الاتوماتيكية-النسائية_.png" alt="زيت">
+          <h3>تغيير الزيت</h3>
+          <p>خدمة سريعة وموثوقة</p>
+        </div>
+        <div class="card">
+          <img src="جهاز فحص السيارات1.jpg" alt="كمبيوتر">
+          <h3>فحص كمبيوتر</h3>
+          <p>كشف أعطال و قراءة أكواد</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- تواصل -->
+    <section id="contact" style="margin-top:28px">
+      <div class="section-title">
+        <h2>تواصل معنا</h2>
+        <div class="section-sub">زر تواصل / رقم موبايل — تواصل سريع من الورقة</div>
+      </div>
+
+         <div class="contact-grid">
+        <div class="contact-card">
+          <h3>معلومات التواصل</h3>
+          <p>رقم الهاتف:+201070678667(ضع رقمك هنا)</p>
+          <p>واتساب:+201070678667</p>
+          <p>العنوان: عنوان المعرض على الخريطة</p>
+          <p>ساعات العمل: من 9 ص إلى 9 م</p>
+          <div class="cards">
+  
+
+  <!-- <section>
+    <h2>تواصل معايا</h2>
+    <div class="card" style="text-align:center;">
+      <p>ممكن تتواصل معايا من خلال السوشيال ميديا:</p>
+      <div class="social">
+        
+        <a href="https://wa.me/201070678667" target="_blank" ><i class="fab fa-whatsapp"style="font-size: 100px;"></i></a>
+        
+        <a href="https://www.facebook.com/share/1BWsXs7Zms/" target="_blank"><i class="fab fa-facebook"style="font-size: 100px;"></i></a>
+ 
+        <a href="https://www.youtube.com/@%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87%D8%A7%D8%AD%D9%85%D8%AF-%D8%AE7%D8%AB3%D8%B9" target="_blank"><i class="fab fa-youtube"style="font-size: 100px;"></i></a>
+      
+       <a href="https://play.google.com/store/games?device=windows" target="_blank"><i class="fab fa-google-play"style="font-size: 100px;"></i></a>
+      
+        <a href="https://chatgpt.com/" target="_blank"><i class="fab fa-chrome"style="font-size: 100px; color: black;"></i></a>
+      
+    </div>
+  </section> -->
+<section id="reviews" style="margin-top:40px">
+  <div class="section-title">
+    <h2>آراء عملائنا</h2>
+    <div class="section-sub">تجارب حقيقية من عملاء المعرض</div>
+  </div>
+<section id="reviews" style="margin-top:40px">
+  <div class="section-title">
+    <h2>آراء عملائنا</h2>
+    <div class="section-sub">تجارب حقيقية من عملاء المعرض</div>
+  </div>
+
+ 
+
+   
+   
+
+  <section class="contact">
+  <h2>تواصل معايا</h2>
+
+  <div class="card">
+    <p>ممكن تتواصل معايا من خلال السوشيال ميديا:</p>
+<div class="social-buttons">
+ <a href="https://play.google.com/store/games?device=windows" target="_blank" class="fa-brands fa-google-play"></a></a>
+ <i class="fa-brands fa-google-play"></i> 
+</a>
+
+
+    <i class="fab fa-whatsapp"></i> واتساب
+    <a href="https://wa.me/201070678667" target="_blank" class="btn-social whatsapp pulse">
+  <i class="fab fa-whatsapp"></i> واتساب
+</a>
+
+  </a>
+  <a href="https://www.facebook.com/share/1BWsXs7Zms/" target="_blank" class="btn-social facebook">
+    <i class="fab fa-facebook"></i> فيسبوك
+  </a>
+  <a href="https://www.youtube.com/@%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87%D8%A7%D8%AD%D9%85%D8%AF-%D8%AE7%D8%AB3%D8%B9" target="_blank" class="btn-social youtube">
+    <i class="fab fa-youtube"></i> يوتيوب
+  </a>
+  <a href="https://www.instagram.com/abdallahahmdsd2024/" target="_blank" class="btn-social instagram">
+    <i class="fab fa-instagram"></i> انستجرام
+  </a>
+  <a href="https://www.tiktok.com/@user8467752209772" target="_blank" class="btn-social tiktok">
+    <i class="fab fa-tiktok"></i> تيك توك
+ 
+
+<style>
+.social-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.btn-social {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 30px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* ألوان كل زر */
+.btn-social.whatsapp { background: #25d366; }
+.btn-social.facebook { background: #1877f2; }
+.btn-social.youtube { background: #d11010; }
+.btn-social.instagram { background: #C13584; }
+.btn-social.tiktok { background: #000000; }
+
+/* تأثير Hover */
+.btn-social:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+  opacity: 0.95;
+}
+
+.btn-social i {
+  font-size: 20px;
+}
+</style>
+
+</h2> 
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div>قسم أو فوتر — الحقوق محفوظة 2025/1/3  — موقع معرض عربيات</div>
+    <div style="opacity:0.85;margin-top:8px">تم تصميم الموقع طبقًا لتقسيم ورقة المستخدم — header، slider، خدمات، عروض، ورشة، معرض، تواصل.</div>
+ <header id="title"  style="background-color: rgb(0, 0, 0);"></header>
+  </footer>
+
+ 
+
+  <script>
+  const slides = document.querySelector('.slides');
+  const images = document.querySelectorAll('.slides img');
+  const prev = document.querySelector('.prev');
+  const next = document.querySelector('.next');
+
+  let index = 0;
+
+  function showSlide(i) {
+    if (i >= images.length) index = 0;
+    if (i < 0) index = images.length - 1;
+    slides.style.transform = `translateX(${-index * 100}%)`;
+  }
+
+  next.addEventListener('click', () => {
+    index++;
+    showSlide(index);
+  });
+
+  prev.addEventListener('click', () => {
+    index--;
+    showSlide(index);
+  });
+
+  // تشغيل تلقائي
+  setInterval(() => {
+    index++;
+    showSlide(index);
+  }, 6000);
+</script>
+
+
+</body>
+</html>
